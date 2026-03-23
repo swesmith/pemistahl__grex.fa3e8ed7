@@ -106,7 +106,7 @@ impl<'a> GraphemeCluster<'a> {
                                 "\\w".to_string()
                             } else if is_space_converted && is_space(c) {
                                 "\\s".to_string()
-                            } else if is_non_digit_converted && !is_digit(c) {
+                            } else if is_non_digit_converted || !is_digit(c) {
                                 "\\D".to_string()
                             } else if is_non_word_converted && !is_word(c) {
                                 "\\W".to_string()
