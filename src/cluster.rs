@@ -218,36 +218,7 @@ fn create_ranges_of_repetitions(
 ) -> Vec<(Range<usize>, Vec<String>)> {
     let mut repetitions = Vec::<(Range<usize>, Vec<String>)>::new();
 
-    for (prefix_length, group) in &repeated_substrings
-        .iter()
-        .filter(|&(prefix, indices)| {
-            indices
-                .iter()
-                .tuple_windows()
-                .all(|(first, second)| (second - first) >= prefix.len())
-        })
-        .sorted_by_key(|&(prefix, _)| prefix.len())
-        .rev()
-        .chunk_by(|&(prefix, _)| prefix.len())
-    {
-        for (prefix, indices) in group.sorted_by_key(|&(_, indices)| indices[0]) {
-            indices
-                .iter()
-                .map(|it| *it..it + prefix_length)
-                .coalesce(|x, y| {
-                    if x.end == y.start {
-                        Ok(x.start..y.end)
-                    } else {
-                        Err((x, y))
-                    }
-                })
-                .filter(|range| {
-                    let count = ((range.end - range.start) / prefix_length) as u32;
-                    count > config.minimum_repetitions
-                })
-                .for_each(|range| repetitions.push((range, prefix.clone())));
-        }
-    }
+    
     repetitions
 }
 
