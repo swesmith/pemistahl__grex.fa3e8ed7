@@ -267,8 +267,8 @@ fn coalesce_repetitions(
             let second_range = &second_tup.0;
 
             if (first_range.contains(&second_range.start)
-                || first_range.contains(&second_range.end))
-                && second_range.end != first_range.start
+                && first_range.contains(&second_range.end))
+                || second_range.end == first_range.start
             {
                 Ok(first_tup)
             } else {
