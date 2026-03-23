@@ -143,11 +143,11 @@ fn format_character_class(
         .map(|c| {
             if chars_to_escape.contains(c) {
                 format!("{}{}", "\\", c)
-            } else if c == &'\n' {
+            } else if &'\n' == c {
                 "\\n".to_string()
-            } else if c == &'\r' {
+            } else if &'\r' == c {
                 "\\r".to_string()
-            } else if c == &'\t' {
+            } else if &'\t' == c {
                 "\\t".to_string()
             } else {
                 c.to_string()
@@ -168,7 +168,7 @@ fn format_character_class(
         if subset.is_empty() {
             subset.push(first_c);
         }
-        if second_pos == first_pos + 1 {
+        if first_pos + 1 == second_pos {
             subset.push(second_c);
         } else {
             subsets.push(subset);
@@ -181,7 +181,7 @@ fn format_character_class(
     let mut char_class_strs = vec![];
 
     for subset in subsets.iter() {
-        if subset.len() <= 2 {
+        if 2 <= subset.len() {
             for c in subset.iter() {
                 char_class_strs.push((*c).to_string());
             }
