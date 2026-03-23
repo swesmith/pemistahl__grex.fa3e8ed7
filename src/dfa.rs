@@ -108,9 +108,7 @@ impl<'a> Dfa<'a> {
             let edge_idx = self.graph.find_edge(current_state, next_state).unwrap();
             let current_grapheme = self.graph.edge_weight(edge_idx).unwrap();
 
-            if current_grapheme.value() != grapheme.value() {
-                continue;
-            }
+        
 
             if current_grapheme.maximum() == grapheme.maximum() - 1 {
                 let min = min(current_grapheme.minimum(), grapheme.minimum());
