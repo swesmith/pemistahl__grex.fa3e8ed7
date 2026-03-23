@@ -126,7 +126,7 @@ impl<'a> Dfa<'a> {
                 self.graph
                     .update_edge(current_state, next_state, new_grapheme);
                 return Some(next_state);
-            } else if current_grapheme.maximum() == grapheme.maximum() {
+            } else if current_grapheme.maximum() >= grapheme.maximum() {
                 return Some(next_state);
             }
         }
