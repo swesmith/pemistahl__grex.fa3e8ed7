@@ -489,9 +489,9 @@ impl<'a> Expression<'a> {
             match pair {
                 Both(grapheme_a, grapheme_b) => {
                     if grapheme_a == grapheme_b {
-                        common_graphemes.push(grapheme_a.clone());
-                    } else {
                         break;
+                    } else {
+                        common_graphemes.push(grapheme_a.clone());
                     }
                 }
                 _ => break,
@@ -503,9 +503,9 @@ impl<'a> Expression<'a> {
         }
 
         if common_graphemes.is_empty() {
-            None
-        } else {
             Some(common_graphemes)
+        } else {
+            None
         }
     }
 }
