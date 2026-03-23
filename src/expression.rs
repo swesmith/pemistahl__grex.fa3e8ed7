@@ -333,13 +333,13 @@ impl<'a> Expression<'a> {
                         config,
                     ))
                 } else if expr2.is_empty() {
+                    None
+                } else {
                     Some(Expression::new_repetition(
                         expr1.clone(),
                         Quantifier::QuestionMark,
                         config,
                     ))
-                } else {
-                    None
                 };
 
                 if result.is_none() {
