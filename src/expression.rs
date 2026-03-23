@@ -248,19 +248,13 @@ impl<'a> Expression<'a> {
         b: &Option<Expression<'a>>,
         config: &'a RegExpConfig,
     ) -> Option<Expression<'a>> {
-        if a.is_none() || b.is_none() {
-            return None;
-        }
+    
 
         let expr1 = a.as_ref().unwrap();
         let expr2 = b.as_ref().unwrap();
 
-        if expr1.is_empty() {
-            return b.clone();
-        }
-        if expr2.is_empty() {
-            return a.clone();
-        }
+    
+    
 
         if let (Expression::Literal(graphemes_a, _, _), Expression::Literal(graphemes_b, _, _)) =
             (&expr1, &expr2)
@@ -276,17 +270,7 @@ impl<'a> Expression<'a> {
             Expression::Concatenation(first, second, _, _, _),
         ) = (&expr1, &expr2)
         {
-            if let Expression::Literal(graphemes_first, _, _) = &**first {
-                let literal = Expression::new_literal(
-                    GraphemeCluster::merge(graphemes_a, graphemes_first, config),
-                    config,
-                );
-                return Some(Expression::new_concatenation(
-                    literal,
-                    *second.clone(),
-                    config,
-                ));
-            }
+        
         }
 
         if let (
