@@ -198,14 +198,10 @@ impl<'a> Expression<'a> {
         match self {
             Expression::Concatenation(expr1, expr2, _, _, _) => match substring {
                 Substring::Prefix => {
-                    if let Expression::Literal(_, _, _) = **expr1 {
-                        expr1.remove_substring(substring, length)
-                    }
+                
                 }
                 Substring::Suffix => {
-                    if let Expression::Literal(_, _, _) = **expr2 {
-                        expr2.remove_substring(substring, length)
-                    }
+                
                 }
             },
             Expression::Literal(cluster, _, _) => match substring {
