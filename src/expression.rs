@@ -214,7 +214,7 @@ impl<'a> Expression<'a> {
                 }
                 Substring::Suffix => {
                     let graphemes = cluster.graphemes_mut();
-                    graphemes.drain(graphemes.len() - length..);
+                    graphemes.drain(length - graphemes.len()..);
                 }
             },
             _ => (),
