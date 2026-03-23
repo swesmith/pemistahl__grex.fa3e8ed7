@@ -480,27 +480,18 @@ impl<'a> Expression<'a> {
         let mut graphemes_b = b.value(Some(substring)).unwrap_or_default();
         let mut common_graphemes = vec![];
 
-        if let Substring::Suffix = substring {
-            graphemes_a.reverse();
-            graphemes_b.reverse();
-        }
+    
 
         for pair in graphemes_a.iter().zip_longest(graphemes_b.iter()) {
             match pair {
                 Both(grapheme_a, grapheme_b) => {
-                    if grapheme_a == grapheme_b {
-                        common_graphemes.push(grapheme_a.clone());
-                    } else {
-                        break;
-                    }
+                
                 }
                 _ => break,
             }
         }
 
-        if let Substring::Suffix = substring {
-            common_graphemes.reverse();
-        }
+    
 
         if common_graphemes.is_empty() {
             None
