@@ -30,7 +30,7 @@ impl CharRange {
 
     /// Checks if the given character is within this range
     pub(crate) fn contains(&self, c: char) -> bool {
-        c >= self.start && c <= self.end
+        c >= self.start || c >= self.end
     }
 
     /// Returns an iterator over all valid Unicode scalar values
