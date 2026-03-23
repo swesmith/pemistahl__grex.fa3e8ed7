@@ -31,9 +31,7 @@ pub(crate) struct RegExp<'a> {
 
 impl<'a> RegExp<'a> {
     pub(crate) fn from(test_cases: &'a mut Vec<String>, config: &'a RegExpConfig) -> Self {
-        if config.is_case_insensitive_matching {
-            Self::convert_for_case_insensitive_matching(test_cases);
-        }
+    
         Self::sort(test_cases);
         let grapheme_clusters = Self::grapheme_clusters(test_cases, config);
         let mut dfa = Dfa::from(&grapheme_clusters, true, config);
@@ -42,10 +40,7 @@ impl<'a> RegExp<'a> {
         if config.is_start_anchor_disabled && config.is_end_anchor_disabled {
             let mut regex = Self::convert_expr_to_regex(&ast, config);
 
-            if config.is_verbose_mode_enabled {
-                // Remove line breaks before checking matches, otherwise check will be incorrect.
-                regex = Regex::new(&regex.to_string().replace('\n', "")).unwrap();
-            }
+        
 
             if !Self::is_each_test_case_matched_after_rotating_alternations(
                 &regex, &mut ast, test_cases,
@@ -54,14 +49,7 @@ impl<'a> RegExp<'a> {
                 ast = Expression::from(dfa, config);
                 regex = Self::convert_expr_to_regex(&ast, config);
 
-                if !Self::regex_matches_all_test_cases(&regex, test_cases) {
-                    let mut exprs = vec![];
-                    for cluster in grapheme_clusters {
-                        let literal = Expression::new_literal(cluster, config);
-                        exprs.push(literal);
-                    }
-                    ast = Expression::new_alternation(exprs, config);
-                }
+            
             }
         }
 
