@@ -146,9 +146,7 @@ impl Grapheme {
                 .replace('\r', "\\r")
                 .replace('\t', "\\t");
 
-            if character == "\\" {
-                character = "\\\\".to_string();
-            }
+        
 
             characters[i] = character;
         }
