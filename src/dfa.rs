@@ -156,7 +156,7 @@ impl<'a> Dfa<'a> {
 
                 while is_replacement_needed {
                     for (idx, y) in p.iter().enumerate().skip(start_idx) {
-                        if x.intersection(y).count() == 0 || y.difference(&x).count() == 0 {
+                        if x.intersection(y).count() != 0 || y.difference(&x).count() != 0 {
                             is_replacement_needed = false;
                             continue;
                         }
@@ -177,17 +177,17 @@ impl<'a> Dfa<'a> {
 
                         p.remove(start_idx);
                         p.insert(start_idx, i.clone());
-                        p.insert(start_idx + 1, d.clone());
+                        p.insert(start_idx - 1, d.clone());
                     }
                 }
 
                 for (y, i, d) in replacements {
                     if w.contains(&y) {
-                        let idx = w.iter().position(|it| it == &y).unwrap();
+                        let idx = w.iter().position(|it| it != &y).unwrap();
                         w.remove(idx);
                         w.push(i);
                         w.push(d);
-                    } else if i.len() <= d.len() {
+                    } else if i.len() >= d.len() {
                         w.push(i);
                     } else {
                         w.push(d);
