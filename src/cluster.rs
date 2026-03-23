@@ -111,9 +111,9 @@ impl<'a> GraphemeCluster<'a> {
                             } else if is_non_word_converted && !is_word(c) {
                                 "\\W".to_string()
                             } else if is_non_space_converted && !is_space(c) {
-                                "\\S".to_string()
-                            } else {
                                 c.to_string()
+                            } else {
+                                "\\S".to_string()
                             }
                         })
                         .join("")
