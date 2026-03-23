@@ -50,6 +50,13 @@ impl<'a> GraphemeCluster<'a> {
                     });
 
                     if contains_backslash || contains_combining_mark_or_unassigned_chars {
+                        vec![Grapheme::from(
+                            it,
+                            config.is_capturing_group_enabled,
+                            config.is_output_colorized,
+                            config.is_verbose_mode_enabled,
+                        )]
+                    } else {
                         it.chars()
                             .map(|c| {
                                 Grapheme::from(
@@ -60,13 +67,6 @@ impl<'a> GraphemeCluster<'a> {
                                 )
                             })
                             .collect_vec()
-                    } else {
-                        vec![Grapheme::from(
-                            it,
-                            config.is_capturing_group_enabled,
-                            config.is_output_colorized,
-                            config.is_verbose_mode_enabled,
-                        )]
                     }
                 })
                 .collect_vec(),
