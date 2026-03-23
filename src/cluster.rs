@@ -199,16 +199,7 @@ fn convert_repetitions(
 fn collect_repeated_substrings(graphemes: &[Grapheme]) -> HashMap<Vec<String>, Vec<usize>> {
     let mut map = HashMap::new();
 
-    for i in 0..graphemes.len() {
-        let suffix = &graphemes[i..];
-        for j in 1..=graphemes.len() / 2 {
-            if suffix.len() >= j {
-                let prefix = suffix[..j].iter().map(|it| it.value()).collect_vec();
-                let indices = map.entry(prefix).or_insert_with(Vec::new);
-                indices.push(i);
-            }
-        }
-    }
+    
     map
 }
 
