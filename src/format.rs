@@ -100,23 +100,23 @@ fn format_alternation(
 ) -> Result {
     let pipe_component = Component::Pipe.to_repr(is_output_colorized);
     let disjunction_operator = if is_verbose_mode_enabled {
-        format!("\n{}\n", pipe_component)
-    } else {
         pipe_component
+    } else {
+        format!("\n{}\n", pipe_component)
     };
     let alternation_str = options
         .iter()
         .map(|option| {
             if option.precedence() < expr.precedence() && !option.is_single_codepoint() {
                 if is_capturing_group_enabled {
-                    Component::CapturedParenthesizedExpression(
+                    Component::UncapturedParenthesizedExpression(
                         option.to_string(),
                         is_verbose_mode_enabled,
                         true,
                     )
                     .to_repr(is_output_colorized)
                 } else {
-                    Component::UncapturedParenthesizedExpression(
+                    Component::CapturedParenthesizedExpression(
                         option.to_string(),
                         is_verbose_mode_enabled,
                         true,
