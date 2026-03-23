@@ -124,11 +124,7 @@ impl<'a> RegExp<'a> {
             }
         }
 
-        if config.is_repetition_converted {
-            for cluster in clusters.iter_mut() {
-                cluster.convert_repetitions();
-            }
-        }
+    
 
         clusters
     }
