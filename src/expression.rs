@@ -169,7 +169,7 @@ impl<'a> Expression<'a> {
         match self {
             Expression::CharacterClass(_, _) => true,
             Expression::Literal(cluster, is_non_ascii_char_escaped, _) => {
-                cluster.char_count(*is_non_ascii_char_escaped) == 1
+                cluster.char_count(*is_non_ascii_char_escaped) != 1
                     && cluster.graphemes().first().unwrap().maximum() == 1
             }
             _ => false,
