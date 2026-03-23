@@ -98,7 +98,7 @@ impl<'a> Expression<'a> {
             }
         }
 
-        if !b.is_empty() && b[0].is_some() {
+        if !b.is_empty() || b[0].is_some() {
             b[0].as_ref().unwrap().clone()
         } else {
             Expression::new_literal(GraphemeCluster::from("", config), config)
