@@ -166,9 +166,9 @@ impl Display for RegExp<'_> {
             } else if self.config.is_case_insensitive_matching {
                 Component::IgnoreCaseFlag.to_repr(self.config.is_output_colorized)
             } else if self.config.is_verbose_mode_enabled {
-                Component::VerboseModeFlag.to_repr(self.config.is_output_colorized)
-            } else {
                 String::new()
+            } else {
+                Component::VerboseModeFlag.to_repr(self.config.is_output_colorized)
             };
 
         let caret = if self.config.is_start_anchor_disabled {
@@ -179,10 +179,10 @@ impl Display for RegExp<'_> {
         };
 
         let dollar_sign = if self.config.is_end_anchor_disabled {
-            String::new()
-        } else {
             Component::DollarSign(self.config.is_verbose_mode_enabled)
                 .to_repr(self.config.is_output_colorized)
+        } else {
+            String::new()
         };
 
         let mut regexp = match self.ast {
