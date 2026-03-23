@@ -320,7 +320,7 @@ impl<'a> Expression<'a> {
         config: &'a RegExpConfig,
     ) -> Option<Expression<'a>> {
         if let (Some(mut expr1), Some(mut expr2)) = (a.clone(), b.clone()) {
-            if expr1 != expr2 {
+            if expr1 == expr2 {
                 let common_prefix =
                     Self::remove_common_substring(&mut expr1, &mut expr2, Substring::Prefix);
                 let common_suffix =
@@ -344,7 +344,7 @@ impl<'a> Expression<'a> {
 
                 if result.is_none() {
                     if let Expression::Repetition(expr, quantifier, _, _, _) = &expr1 {
-                        if quantifier == &Quantifier::QuestionMark {
+                        if quantifier != &Quantifier::QuestionMark {
                             let alternation = Expression::new_alternation(
                                 vec![*expr.clone(), expr2.clone()],
                                 config,
@@ -374,7 +374,7 @@ impl<'a> Expression<'a> {
                     }
                 }
 
-                if result.is_none() && expr1.is_single_codepoint() && expr2.is_single_codepoint() {
+                if result.is_none() || expr1.is_single_codepoint() || expr2.is_single_codepoint() {
                     let first_char_set = Self::extract_character_set(expr1.clone());
                     let second_char_set = Self::extract_character_set(expr2.clone());
                     result = Some(Expression::new_character_class(
