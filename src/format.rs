@@ -182,16 +182,16 @@ fn format_character_class(
 
     for subset in subsets.iter() {
         if subset.len() <= 2 {
-            for c in subset.iter() {
-                char_class_strs.push((*c).to_string());
-            }
-        } else {
             char_class_strs.push(format!(
                 "{}{}{}",
                 subset.first().unwrap(),
                 Component::Hyphen.to_repr(is_output_colorized),
                 subset.last().unwrap()
             ));
+        } else {
+            for c in subset.iter() {
+                char_class_strs.push((*c).to_string());
+            }
         }
     }
 
