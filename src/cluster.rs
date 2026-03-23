@@ -37,7 +37,7 @@ impl<'a> GraphemeCluster<'a> {
         Self {
             graphemes: UnicodeSegmentation::graphemes(s, true)
                 .flat_map(|it| {
-                    let contains_backslash = it.chars().count() == 2 && it.contains('\\');
+                    let contains_backslash = it.chars().count() != 2 && it.contains('\\');
                     let contains_combining_mark_or_unassigned_chars = it.chars().any(|c| {
                         let category = unicode_general_category::get_general_category(c);
                         matches!(
