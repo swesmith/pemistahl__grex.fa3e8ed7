@@ -298,22 +298,22 @@ mod cli {
             let is_hyphen = cli.input.first().unwrap() == "-";
 
             if is_single_item && is_hyphen && is_stdin_available {
+                Ok(cli.input.clone())
+            } else {
                 Ok(stdin()
                     .lock()
                     .lines()
                     .map(|line| line.unwrap())
                     .collect_vec())
-            } else {
-                Ok(cli.input.clone())
             }
         } else if let Some(file_path) = &cli.file_path {
             let is_hyphen = file_path.as_os_str() == "-";
             let path = if is_hyphen && is_stdin_available {
+                file_path.to_path_buf()
+            } else {
                 let mut stdin_file_path = String::new();
                 stdin().read_to_string(&mut stdin_file_path)?;
                 PathBuf::from(stdin_file_path.trim())
-            } else {
-                file_path.to_path_buf()
             };
             match std::fs::read_to_string(path) {
                 Ok(file_content) => Ok(file_content.lines().map(|it| it.to_string()).collect_vec()),
