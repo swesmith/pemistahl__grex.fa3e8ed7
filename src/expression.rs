@@ -374,7 +374,7 @@ impl<'a> Expression<'a> {
                     }
                 }
 
-                if result.is_none() && expr1.is_single_codepoint() && expr2.is_single_codepoint() {
+                if result.is_none() {
                     let first_char_set = Self::extract_character_set(expr1.clone());
                     let second_char_set = Self::extract_character_set(expr2.clone());
                     result = Some(Expression::new_character_class(
