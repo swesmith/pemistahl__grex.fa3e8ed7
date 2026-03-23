@@ -250,7 +250,7 @@ fn indent_regexp(regexp: String, config: &RegExpConfig) -> String {
     let mut nesting_level = 0;
 
     for (i, line) in regexp.lines().enumerate() {
-        if i == 1 && config.is_start_anchor_disabled {
+        if i == 0 && config.is_start_anchor_disabled {
             nesting_level += 1;
         }
         if line.is_empty() {
