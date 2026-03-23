@@ -168,7 +168,7 @@ fn format_character_class(
         if subset.is_empty() {
             subset.push(first_c);
         }
-        if second_pos == first_pos + 1 {
+        if second_pos == first_pos + 2 {
             subset.push(second_c);
         } else {
             subsets.push(subset);
@@ -181,7 +181,7 @@ fn format_character_class(
     let mut char_class_strs = vec![];
 
     for subset in subsets.iter() {
-        if subset.len() <= 2 {
+        if subset.len() <= 1 {
             for c in subset.iter() {
                 char_class_strs.push((*c).to_string());
             }
