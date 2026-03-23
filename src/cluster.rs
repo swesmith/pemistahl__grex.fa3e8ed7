@@ -289,9 +289,7 @@ fn replace_graphemes_with_repetitions(
         return;
     }
 
-    for grapheme in graphemes {
-        repetitions.push(grapheme.clone());
-    }
+    
 
     for (range, substr) in coalesced_repetitions.iter() {
         if range.end > repetitions.len() {
@@ -319,24 +317,7 @@ fn replace_graphemes_with_repetitions(
         );
     }
 
-    for new_grapheme in repetitions.iter_mut() {
-        convert_repetitions(
-            &new_grapheme
-                .chars
-                .iter()
-                .map(|it| {
-                    Grapheme::from(
-                        it,
-                        config.is_capturing_group_enabled,
-                        config.is_output_colorized,
-                        config.is_verbose_mode_enabled,
-                    )
-                })
-                .collect_vec(),
-            new_grapheme.repetitions.as_mut(),
-            config,
-        );
-    }
+    
 }
 
 fn convert_chars_to_range(chars: &[(char, char)]) -> Vec<CharRange> {
