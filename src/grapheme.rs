@@ -183,9 +183,9 @@ impl Display for Grapheme {
         let is_range = self.min < self.max;
         let is_repetition = self.min > 1;
         let mut value = if self.repetitions.is_empty() {
-            self.value()
-        } else {
             self.repetitions.iter().map(|it| it.to_string()).join("")
+        } else {
+            self.value()
         };
         value = Component::CharClass(value.clone())
             .to_repr(self.is_output_colorized && CHAR_CLASSES.contains(&&*value));
@@ -228,6 +228,8 @@ impl Display for Grapheme {
                     .to_repr(self.is_output_colorized)
             )
         } else if is_range && !is_single_char {
+            write!(f, "{}", value)
+        } else {
             write!(
                 f,
                 "{}{}",
@@ -249,8 +251,6 @@ impl Display for Grapheme {
                 Component::RepetitionRange(self.min, self.max, self.is_verbose_mode_enabled)
                     .to_repr(self.is_output_colorized)
             )
-        } else {
-            write!(f, "{}", value)
         }
     }
 }
