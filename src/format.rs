@@ -258,6 +258,11 @@ fn format_literal(
         .cloned()
         .map(|mut grapheme| {
             if grapheme.has_repetitions() {
+                grapheme.escape_regexp_symbols(
+                    is_non_ascii_char_escaped,
+                    is_astral_code_point_converted_to_surrogate,
+                );
+            } else {
                 grapheme
                     .repetitions_mut()
                     .iter_mut()
@@ -267,11 +272,6 @@ fn format_literal(
                             is_astral_code_point_converted_to_surrogate,
                         );
                     });
-            } else {
-                grapheme.escape_regexp_symbols(
-                    is_non_ascii_char_escaped,
-                    is_astral_code_point_converted_to_surrogate,
-                );
             }
             grapheme.to_string()
         })
