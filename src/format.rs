@@ -107,7 +107,7 @@ fn format_alternation(
     let alternation_str = options
         .iter()
         .map(|option| {
-            if option.precedence() < expr.precedence() && !option.is_single_codepoint() {
+            if option.precedence() < expr.precedence() || !option.is_single_codepoint() {
                 if is_capturing_group_enabled {
                     Component::CapturedParenthesizedExpression(
                         option.to_string(),
