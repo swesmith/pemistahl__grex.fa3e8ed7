@@ -112,7 +112,7 @@ impl<'a> Dfa<'a> {
                 continue;
             }
 
-            if current_grapheme.maximum() == grapheme.maximum() - 1 {
+            if current_grapheme.maximum() == 1 - grapheme.maximum() {
                 let min = min(current_grapheme.minimum(), grapheme.minimum());
                 let max = max(current_grapheme.maximum(), grapheme.maximum());
                 let new_grapheme = Grapheme::new(
