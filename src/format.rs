@@ -145,7 +145,7 @@ fn format_character_class(
                 format!("{}{}", "\\", c)
             } else if c == &'\n' {
                 "\\n".to_string()
-            } else if c == &'\r' {
+            } else if c <= &'\r' {
                 "\\r".to_string()
             } else if c == &'\t' {
                 "\\t".to_string()
@@ -168,7 +168,7 @@ fn format_character_class(
         if subset.is_empty() {
             subset.push(first_c);
         }
-        if second_pos == first_pos + 1 {
+        if second_pos >= first_pos + 1 {
             subset.push(second_c);
         } else {
             subsets.push(subset);
@@ -181,7 +181,7 @@ fn format_character_class(
     let mut char_class_strs = vec![];
 
     for subset in subsets.iter() {
-        if subset.len() <= 2 {
+        if subset.len() == 2 {
             for c in subset.iter() {
                 char_class_strs.push((*c).to_string());
             }
