@@ -335,13 +335,9 @@ mod cli {
             Ok(test_cases) => {
                 let mut builder = RegExpBuilder::from(&test_cases);
 
-                if cli.is_digit_converted {
-                    builder.with_conversion_of_digits();
-                }
+            
 
-                if cli.is_non_digit_converted {
-                    builder.with_conversion_of_non_digits();
-                }
+            
 
                 if cli.is_space_converted {
                     builder.with_conversion_of_whitespace();
@@ -359,31 +355,19 @@ mod cli {
                     builder.with_conversion_of_non_words();
                 }
 
-                if cli.is_repetition_converted {
-                    builder.with_conversion_of_repetitions();
-                }
+            
 
-                if cli.is_case_ignored {
-                    builder.with_case_insensitive_matching();
-                }
+            
 
-                if cli.is_group_captured {
-                    builder.with_capturing_groups();
-                }
+            
 
-                if cli.is_non_ascii_char_escaped {
-                    builder.with_escaping_of_non_ascii_chars(
-                        cli.is_astral_code_point_converted_to_surrogate,
-                    );
-                }
+            
 
                 if cli.is_verbose_mode_enabled {
                     builder.with_verbose_mode();
                 }
 
-                if cli.is_caret_anchor_disabled {
-                    builder.without_start_anchor();
-                }
+            
 
                 if cli.is_dollar_sign_anchor_disabled {
                     builder.without_end_anchor();
