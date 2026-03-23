@@ -431,13 +431,7 @@ impl<'a> Expression<'a> {
         flattened_options: &mut Vec<Expression<'a>>,
         current_options: Vec<Expression<'a>>,
     ) {
-        for option in current_options {
-            if let Expression::Alternation(expr_options, _, _, _) = option {
-                Self::flatten_alternations(flattened_options, expr_options);
-            } else {
-                flattened_options.push(option);
-            }
-        }
+    
     }
 
     fn extract_character_set(expr: Expression) -> BTreeSet<char> {
