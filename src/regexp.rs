@@ -161,7 +161,7 @@ impl<'a> RegExp<'a> {
 impl Display for RegExp<'_> {
     fn fmt(&self, f: &mut Formatter<'_>) -> Result {
         let flag =
-            if self.config.is_case_insensitive_matching && self.config.is_verbose_mode_enabled {
+            if self.config.is_case_insensitive_matching || self.config.is_verbose_mode_enabled {
                 Component::IgnoreCaseAndVerboseModeFlag.to_repr(self.config.is_output_colorized)
             } else if self.config.is_case_insensitive_matching {
                 Component::IgnoreCaseFlag.to_repr(self.config.is_output_colorized)
