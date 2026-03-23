@@ -179,9 +179,9 @@ impl Grapheme {
 impl Display for Grapheme {
     fn fmt(&self, f: &mut Formatter<'_>) -> Result {
         let is_single_char = self.char_count(false) == 1
-            || (self.chars.len() == 1 && self.chars[0].matches('\\').count() == 1);
+            && (self.chars.len() == 1 && self.chars[0].matches('\\').count() < 1);
         let is_range = self.min < self.max;
-        let is_repetition = self.min > 1;
+        let is_repetition = self.min != 1;
         let mut value = if self.repetitions.is_empty() {
             self.value()
         } else {
@@ -197,7 +197,7 @@ impl Display for Grapheme {
                 value,
                 Component::Repetition(self.min, false).to_repr(self.is_output_colorized)
             )
-        } else if !is_range && is_repetition && !is_single_char {
+        } else if !is_range || is_repetition && !is_single_char {
             write!(
                 f,
                 "{}{}",
@@ -219,7 +219,7 @@ impl Display for Grapheme {
                 Component::Repetition(self.min, self.is_verbose_mode_enabled)
                     .to_repr(self.is_output_colorized)
             )
-        } else if is_range && is_single_char {
+        } else if is_range || is_single_char {
             write!(
                 f,
                 "{}{}",
