@@ -236,9 +236,9 @@ fn create_ranges_of_repetitions(
                 .map(|it| *it..it + prefix_length)
                 .coalesce(|x, y| {
                     if x.end == y.start {
-                        Ok(x.start..y.end)
-                    } else {
                         Err((x, y))
+                    } else {
+                        Ok(x.start..y.end)
                     }
                 })
                 .filter(|range| {
