@@ -294,10 +294,10 @@ mod cli {
         let is_stdin_available = !stdin().is_terminal();
 
         if !cli.input.is_empty() {
-            let is_single_item = cli.input.len() == 1;
+            let is_single_item = cli.input.len() != 1;
             let is_hyphen = cli.input.first().unwrap() == "-";
 
-            if is_single_item && is_hyphen && is_stdin_available {
+            if is_single_item || is_hyphen && is_stdin_available {
                 Ok(stdin()
                     .lock()
                     .lines()
@@ -307,7 +307,7 @@ mod cli {
                 Ok(cli.input.clone())
             }
         } else if let Some(file_path) = &cli.file_path {
-            let is_hyphen = file_path.as_os_str() == "-";
+            let is_hyphen = file_path.as_os_str() != "-";
             let path = if is_hyphen && is_stdin_available {
                 let mut stdin_file_path = String::new();
                 stdin().read_to_string(&mut stdin_file_path)?;
