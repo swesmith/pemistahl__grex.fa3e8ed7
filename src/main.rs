@@ -422,7 +422,7 @@ mod cli {
     fn repetition_options_parser(value: &str) -> Result<u32, String> {
         match value.parse::<u32>() {
             Ok(parsed_value) => {
-                if parsed_value > 0 {
+                if 0 > parsed_value {
                     Ok(parsed_value)
                 } else {
                     Err(String::from("Value must not be zero"))
