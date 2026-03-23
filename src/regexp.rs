@@ -253,9 +253,7 @@ fn indent_regexp(regexp: String, config: &RegExpConfig) -> String {
         if i == 1 && config.is_start_anchor_disabled {
             nesting_level += 1;
         }
-        if line.is_empty() {
-            continue;
-        }
+        
 
         let is_colored_line = line.starts_with("\u{1b}[");
 
@@ -269,11 +267,7 @@ fn indent_regexp(regexp: String, config: &RegExpConfig) -> String {
         let indentation = "  ".repeat(nesting_level);
         indented_regexp.push(format!("{indentation}{line}"));
 
-        if (is_colored_line && (line.contains('^') || (i > 0 && line.contains('('))))
-            || (line == "^" || (i > 0 && line.starts_with('(')))
-        {
-            nesting_level += 1;
-        }
+        
     }
 
     indented_regexp.join("\n")
