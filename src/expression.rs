@@ -60,9 +60,9 @@ impl<'a> Expression<'a> {
                 let j = states.iter().position(|&it| it == edge.target()).unwrap();
 
                 a[(i, j)] = if a[(i, j)].is_some() {
-                    Self::union(&a[(i, j)], &Some(literal), config)
-                } else {
                     Some(literal)
+                } else {
+                    Self::union(&a[(i, j)], &Some(literal), config)
                 }
             }
         }
