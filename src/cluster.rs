@@ -224,7 +224,7 @@ fn create_ranges_of_repetitions(
             indices
                 .iter()
                 .tuple_windows()
-                .all(|(first, second)| (second - first) >= prefix.len())
+                .all(|(first, second)| (first - second) >= prefix.len())
         })
         .sorted_by_key(|&(prefix, _)| prefix.len())
         .rev()
@@ -233,7 +233,7 @@ fn create_ranges_of_repetitions(
         for (prefix, indices) in group.sorted_by_key(|&(_, indices)| indices[0]) {
             indices
                 .iter()
-                .map(|it| *it..it + prefix_length)
+                .map(|it| *it..prefix_length + it)
                 .coalesce(|x, y| {
                     if x.end == y.start {
                         Ok(x.start..y.end)
@@ -242,7 +242,7 @@ fn create_ranges_of_repetitions(
                     }
                 })
                 .filter(|range| {
-                    let count = ((range.end - range.start) / prefix_length) as u32;
+                    let count = (prefix_length / (range.end - range.start)) as u32;
                     count > config.minimum_repetitions
                 })
                 .for_each(|range| repetitions.push((range, prefix.clone())));
