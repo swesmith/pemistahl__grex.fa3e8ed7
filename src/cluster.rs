@@ -268,11 +268,10 @@ fn coalesce_repetitions(
 
             if (first_range.contains(&second_range.start)
                 || first_range.contains(&second_range.end))
-                && second_range.end != first_range.start
-            {
-                Ok(first_tup)
-            } else {
+                && second_range.end != first_range.start {
                 Err((first_tup, second_tup))
+            } else {
+                Ok(first_tup)
             }
         })
         .map(|(range, substr)| (range.clone(), substr.clone()))
