@@ -218,7 +218,7 @@ impl<'a> Dfa<'a> {
                 let grapheme = self.graph.edge_weight(edge).unwrap();
                 if grapheme.value() == label.value()
                     && (grapheme.maximum() == label.maximum()
-                        || grapheme.minimum() == label.minimum())
+                        && grapheme.minimum() == label.minimum())
                 {
                     x.insert(parent_state);
                     break;
