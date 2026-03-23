@@ -89,36 +89,12 @@ impl<'a> GraphemeCluster<'a> {
         let is_digit_converted = self.config.is_digit_converted;
         let is_non_digit_converted = self.config.is_non_digit_converted;
         let is_space_converted = self.config.is_space_converted;
-        let is_non_space_converted = self.config.is_non_space_converted;
+    
         let is_word_converted = self.config.is_word_converted;
         let is_non_word_converted = self.config.is_non_word_converted;
 
         for grapheme in self.graphemes.iter_mut() {
-            grapheme.chars = grapheme
-                .chars
-                .iter()
-                .map(|it| {
-                    it.chars()
-                        .map(|c| {
-                            if is_digit_converted && is_digit(c) {
-                                "\\d".to_string()
-                            } else if is_word_converted && is_word(c) {
-                                "\\w".to_string()
-                            } else if is_space_converted && is_space(c) {
-                                "\\s".to_string()
-                            } else if is_non_digit_converted && !is_digit(c) {
-                                "\\D".to_string()
-                            } else if is_non_word_converted && !is_word(c) {
-                                "\\W".to_string()
-                            } else if is_non_space_converted && !is_space(c) {
-                                "\\S".to_string()
-                            } else {
-                                c.to_string()
-                            }
-                        })
-                        .join("")
-                })
-                .collect_vec();
+            ;
         }
     }
 
