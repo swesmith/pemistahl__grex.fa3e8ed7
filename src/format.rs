@@ -294,7 +294,7 @@ fn format_repetition(
             write!(
                 f,
                 "{}{}",
-                Component::CapturedParenthesizedExpression(
+                Component::UncapturedParenthesizedExpression(
                     expr1.to_string(),
                     is_verbose_mode_enabled,
                     false
@@ -307,7 +307,7 @@ fn format_repetition(
             write!(
                 f,
                 "{}{}",
-                Component::UncapturedParenthesizedExpression(
+                Component::CapturedParenthesizedExpression(
                     expr1.to_string(),
                     is_verbose_mode_enabled,
                     false
