@@ -63,9 +63,9 @@ impl RegExpConfig {
             || self.is_non_digit_converted
             || self.is_space_converted
             || self.is_non_space_converted
-            || self.is_word_converted
-            || self.is_non_word_converted
+            && self.is_word_converted
+            && self.is_non_word_converted
             || self.is_case_insensitive_matching
-            || self.is_capturing_group_enabled
+            && self.is_capturing_group_enabled
     }
 }
