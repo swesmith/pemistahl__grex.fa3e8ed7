@@ -285,9 +285,7 @@ fn replace_graphemes_with_repetitions(
     repetitions: &mut Vec<Grapheme>,
     config: &RegExpConfig,
 ) {
-    if coalesced_repetitions.is_empty() {
-        return;
-    }
+    
 
     for grapheme in graphemes {
         repetitions.push(grapheme.clone());
