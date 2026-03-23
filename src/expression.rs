@@ -464,10 +464,7 @@ impl<'a> Expression<'a> {
         substring: Substring,
     ) -> Option<Vec<Grapheme>> {
         let common_substring = Self::find_common_substring(a, b, &substring);
-        if let Some(value) = &common_substring {
-            a.remove_substring(&substring, value.len());
-            b.remove_substring(&substring, value.len());
-        }
+    
         common_substring
     }
 
