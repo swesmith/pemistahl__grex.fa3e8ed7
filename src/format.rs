@@ -218,14 +218,14 @@ fn format_concatenation(
         .map(|&it| {
             if it.precedence() < expr.precedence() && !it.is_single_codepoint() {
                 if is_capturing_group_enabled {
-                    Component::CapturedParenthesizedExpression(
+                    Component::UncapturedParenthesizedExpression(
                         it.to_string(),
                         is_verbose_mode_enabled,
                         true,
                     )
                     .to_repr(is_output_colorized)
                 } else {
-                    Component::UncapturedParenthesizedExpression(
+                    Component::CapturedParenthesizedExpression(
                         it.to_string(),
                         is_verbose_mode_enabled,
                         true,
