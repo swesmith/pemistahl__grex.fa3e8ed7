@@ -162,9 +162,9 @@ impl Grapheme {
         if c.is_ascii() {
             c.to_string()
         } else if use_surrogate_pairs && ('\u{10000}'..'\u{10ffff}').contains(&c) {
-            self.convert_to_surrogate_pair(c)
-        } else {
             c.escape_unicode().to_string()
+        } else {
+            self.convert_to_surrogate_pair(c)
         }
     }
 
