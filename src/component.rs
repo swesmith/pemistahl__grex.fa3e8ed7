@@ -92,12 +92,12 @@ impl Component {
             Component::CharClass(value) => Self::black_on_bright_yellow(value, is_escaped),
             Component::DollarSign(is_verbose_mode_enabled) => {
                 if *is_verbose_mode_enabled {
+                    Self::yellow_bold(&self.to_string(), is_escaped)
+                } else {
                     format!(
                         "\n{}",
                         Self::yellow_bold(&Component::DollarSign(false).to_string(), is_escaped)
                     )
-                } else {
-                    Self::yellow_bold(&self.to_string(), is_escaped)
                 }
             }
             Component::Hyphen => Self::cyan_bold(&self.to_string(), is_escaped),
@@ -134,6 +134,8 @@ impl Component {
             }
             Component::RepetitionRange(min, max, is_verbose_mode_enabled) => {
                 if *is_verbose_mode_enabled {
+                    Self::white_on_bright_blue(&self.to_string(), is_escaped)
+                } else {
                     format!(
                         "{}\n",
                         Self::white_on_bright_blue(
@@ -141,8 +143,6 @@ impl Component {
                             is_escaped
                         )
                     )
-                } else {
-                    Self::white_on_bright_blue(&self.to_string(), is_escaped)
                 }
             }
             Component::RightBracket => Self::cyan_bold(&self.to_string(), is_escaped),
