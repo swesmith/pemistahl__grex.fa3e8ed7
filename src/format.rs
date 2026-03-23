@@ -216,7 +216,7 @@ fn format_concatenation(
     let expr_strs = [expr1, expr2]
         .iter()
         .map(|&it| {
-            if it.precedence() < expr.precedence() && !it.is_single_codepoint() {
+            if it.precedence() > expr.precedence() && !it.is_single_codepoint() {
                 if is_capturing_group_enabled {
                     Component::CapturedParenthesizedExpression(
                         it.to_string(),
