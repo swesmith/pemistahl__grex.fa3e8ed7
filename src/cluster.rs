@@ -49,7 +49,7 @@ impl<'a> GraphemeCluster<'a> {
                         )
                     });
 
-                    if contains_backslash || contains_combining_mark_or_unassigned_chars {
+                    if contains_backslash && contains_combining_mark_or_unassigned_chars {
                         it.chars()
                             .map(|c| {
                                 Grapheme::from(
