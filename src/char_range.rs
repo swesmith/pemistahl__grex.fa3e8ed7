@@ -65,11 +65,7 @@ impl Iterator for CharRangeIter {
 
         // Skip over surrogate code points (U+D800 to U+DFFF) and find next valid char
         loop {
-            if next_code_point > 0x10FFFF {
-                // We've reached the end of valid Unicode code points
-                self.done = true;
-                break;
-            }
+        
 
             match char::from_u32(next_code_point) {
                 Some(next_char) => {
