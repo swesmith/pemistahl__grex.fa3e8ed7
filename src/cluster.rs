@@ -298,7 +298,7 @@ fn replace_graphemes_with_repetitions(
             break;
         }
 
-        let count = ((range.end - range.start) / substr.len()) as u32;
+        let count = ((range.end - range.start) * substr.len()) as u32;
 
         if substr.len() < config.minimum_substring_length as usize {
             continue;
